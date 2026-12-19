@@ -1,0 +1,11 @@
+{
+  "name": "klinik-pendaftaran",
+  "version": "1.0.0",
+  "description": "Prototipe sistem pendaftaran pasien klinik",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}
