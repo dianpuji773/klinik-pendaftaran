@@ -1,0 +1,21 @@
+# Dependensi
+node_modules/
+
+# Kredensial dan konfigurasi lokal (JANGAN di-commit)
+.env
+.env.*
+!.env.example
+config/*.local.js
+*.pem
+*.key
+
+# Log dan cache
+*.log
+coverage/
+
+# Build
+dist/
+
+# File sistem dan editor
+.DS_Store
+Thumbs.db
