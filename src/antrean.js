@@ -4,6 +4,6 @@ export function buatNomorAntrean(daftar, tanggal) {
   return aktif.length + 1;
 }
 
-export function formatNomor(urut) {
-  return String(urut);
+export function formatNomor(urut, poli) {
+  return poli.slice(0, 2).toUpperCase() + '-' + String(urut);
 }
