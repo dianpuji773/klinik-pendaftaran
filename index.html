@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Pasien Klinik</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="app-title">Pendaftaran Pasien Klinik</h1>
+    <span id="env-badge" class="badge"></span>
+  </header>
+
+  <main>
+    <p id="pesan" role="status"></p>
+
+    <section aria-labelledby="h-pasien">
+      <h2 id="h-pasien">Data pasien</h2>
+      <form id="form-pasien">
+        <label>Nama <input name="nama" required></label>
+        <label>NIK (16 digit) <input name="nik" inputmode="numeric" maxlength="16" required></label>
+        <label>Tanggal lahir <input name="tglLahir" type="date"></label>
+        <button type="submit">Tambah pasien</button>
+      </form>
+      <div class="scroll">
+        <table id="tabel-pasien">
+          <thead><tr><th>ID</th><th>Nama</th><th>NIK</th><th>Tanggal lahir</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-daftar">
+      <h2 id="h-daftar">Pendaftaran dan antrean</h2>
+      <form id="form-daftar">
+        <label>Pasien
+          <select name="pasienId" id="pilih-pasien" required></select>
+        </label>
+        <label>Poli
+          <select name="poli" required>
+            <option>Umum</option><option>Gigi</option><option>Anak</option><option>KIA</option>
+          </select>
+        </label>
+        <label>Tanggal <input name="tanggal" type="date" required></label>
+        <button type="submit">Daftarkan</button>
+      </form>
+      <div class="scroll">
+        <table id="tabel-antrean">
+          <thead><tr><th>Tanggal</th><th>Antrean</th><th>Pasien</th><th>Poli</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
