@@ -20,7 +20,7 @@ export function daftarkanPasien({ pasienId, poli, tanggal }) {
     poli,
     tanggal,
     nomorAntrean,
-    kodeAntrean: formatNomor(nomorAntrean),
+    kodeAntrean: formatNomor(nomorAntrean, poli),
     status: 'aktif',
   };
   state.data.push(pendaftaran);
