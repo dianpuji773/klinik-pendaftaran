@@ -5,5 +5,5 @@ export function buatNomorAntrean(daftar, tanggal) {
 }
 
 export function formatNomor(urut) {
-  return String(urut);
+  return 'A-' + String(urut).padStart(3, '0');
 }
