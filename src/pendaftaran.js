@@ -3,7 +3,7 @@ import { buatNomorAntrean, formatNomor } from './antrean.js';
 
 const state = { data: [], nextId: 1 };
 
-export function daftarkanPasien({ pasienId, poli, tanggal }) {
+export function daftarkanPasien({ pasienId, poli, tanggal }, { kuota = Infinity } = {}) {
   if (!cariPasien(pasienId)) throw new Error('Pasien tidak ditemukan');
   if (!poli) throw new Error('Poli wajib dipilih');
   if (!tanggal) throw new Error('Tanggal wajib diisi');
@@ -11,6 +11,9 @@ export function daftarkanPasien({ pasienId, poli, tanggal }) {
   const aktifHariIni = state.data.filter((r) => r.tanggal === tanggal && r.status === 'aktif');
   if (aktifHariIni.some((r) => r.pasienId === pasienId)) {
     throw new Error('Pasien sudah terdaftar pada tanggal tersebut');
+  }
+  if (aktifHariIni.length >= kuota) {
+    throw new Error('Kuota pendaftaran pada tanggal tersebut sudah penuh');
   }
 
   const nomorAntrean = buatNomorAntrean(state.data, tanggal);
