@@ -1,8 +1,9 @@
+import { getConfig } from '../config/index.js';
 import { tambahPasien, getPasien } from './pasien.js';
 import { daftarkanPasien, batalkanPendaftaran, getPendaftaran } from './pendaftaran.js';
 
 const params = new URLSearchParams(location.search);
-const config = { appName: 'Pendaftaran Pasien Klinik', env: 'development', maxPasienPerHari: 100 };
+const config = getConfig(params.get('env') ?? 'development');
 const $ = (sel) => document.querySelector(sel);
 
 function tampilkanPesan(teks, error = false) {
