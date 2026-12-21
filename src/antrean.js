@@ -7,4 +7,3 @@ export function buatNomorAntrean(daftar, tanggal) {
 export function formatNomor(urut, poli = 'Umum') {
   return poli.slice(0, 2).toUpperCase() + '-' + String(urut).padStart(3, '0');
 }
-}
