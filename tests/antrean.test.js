@@ -18,3 +18,8 @@ test('T-07 format kode antrean memuat kode poli dan nomor 3 digit', () => {
   assert.equal(formatNomor(1), 'UM-001');
   assert.equal(formatNomor(12, 'Gigi'), 'GI-012');
 });
+
+test('T-06 nomor antrean tidak ganda setelah pembatalan', () => {
+  const daftar = [r(T1, 1, 'dibatalkan'), r(T1, 2)];
+  assert.equal(buatNomorAntrean(daftar, T1), 3);
+});
