@@ -1,7 +1,9 @@
-// Versi awal: nomor dihitung dari jumlah pendaftaran aktif pada tanggal itu.
+// Versi perbaikan: nomor = nomor tertinggi pada tanggal itu + 1.
+// Pendaftaran yang dibatalkan ikut dihitung, supaya nomor lama tidak dipakai ulang.
 export function buatNomorAntrean(daftar, tanggal) {
-  const aktif = daftar.filter((r) => r.tanggal === tanggal && r.status === 'aktif');
-  return aktif.length + 1;
+  const hariIni = daftar.filter((r) => r.tanggal === tanggal);
+  const tertinggi = hariIni.reduce((maks, r) => Math.max(maks, r.nomorAntrean), 0);
+  return tertinggi + 1;
 }
 
 export function formatNomor(urut, poli = 'Umum') {
